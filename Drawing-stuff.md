@@ -1,0 +1,1 @@
+borealis uses [nanovg](https://github.com/memononen/nanovg) (nvg) to draw stuff on screen. Look at the nvg documentation to know what you can do with borealis!

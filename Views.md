@@ -23,3 +23,19 @@ Here's what a simple tab app would look like (custom class name: super class):
 ```
 
 You are not _forced_ to create one class per component in your app but it's the cleanest way to sort things in the code. You can create and assemble views as you want, like the example app does.
+
+### The `View` class
+
+Each view should inherit the abstract `View` class. All the useful methods you can reimplement and use are documented in the corresponding header.
+
+### The layout system
+
+The layout system is quite simple: every view has coordinates on screen (top-left origin), a width and a height. 
+
+The `layout()` method is called every time the view is resized by its parent. It is responsible for resizing / rearranging the different components of the view as well as calling `layout()` on the children (if any).
+
+The point is to call `layout()` as few as possible to do the calculations once and allow the draw loop to only draw.
+
+To trigger a layout on a view, use `invalidate()`. The `immediate` parameter allows you to layout immediately or on next frame (prevents calling it multiple times on the same view on the same frame).
+
+The `draw()` method is called every frame on every view of the tree (even off screen). You should draw the view and its children, if any. You must call `frame()` on the children to draw them (instead of `draw()` directly).

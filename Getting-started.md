@@ -1,0 +1,12 @@
+To start using borealis, you first have to include the library in your project. The `README` contains the steps needed to achieve that.
+
+Once that step is done, using the library is very simple:
+1. init the application with the `brls::Application::init()` method
+2. create your view tree
+3. push the root view to the view stack
+4. run your app using `brls::Application::mainLoop()` in a `while` loop
+5. exit!
+
+This repository contains an example app that can be used as a base. It is recommended to use one class per component to avoid having everything in the `main` function... which is not what the example does.
+
+You can also have a look at the sys-clk manager, another homebrew powered by borealis.

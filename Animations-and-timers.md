@@ -16,6 +16,10 @@ You can start an animation anytime on any subject. The float will automatically 
 
 The tag allows to stop running animations earlier - that will not trigger the completion callback. You should use that to avoid running animations on a freed subject and to avoid having two animations running on the same subject.
 
+You can create animations using the `menu_animation` family of functions.
+
 ### Timers
 
 Timers allow you to run a callback after the given amount of time is elapsed. They work the same way as animations but they only require a callback and a duration. You can abort them using a tag as well.
+
+You can create timers using the `menu_timer` family of functions.

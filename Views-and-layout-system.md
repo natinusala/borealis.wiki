@@ -32,7 +32,7 @@ Each view should inherit the abstract `View` class. All the useful methods you c
 
 The layout system is quite simple: every view has coordinates on screen (top-left origin), a width and a height. 
 
-The `layout()` method is called every time the view is resized by its parent. It is responsible for resizing / rearranging the different components of the view as well as calling `layout()` on the children (if any).
+The `layout()` method is called every time the view is resized by its parent. It is responsible for resizing / rearranging the different components of the view (using `setBoundaries`) as well as calling `layout()` on the children (if any).
 
 The point is to call `layout()` as few as possible to do the calculations once and allow the draw loop to only draw.
 

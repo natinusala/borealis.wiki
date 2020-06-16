@@ -2,7 +2,7 @@ Some built-in views are made to be used as dialogs or prompts. They have a simpl
 
 ### Dialog
 
-Dialogs are simple pop-ups with a message and optionally some buttons. Dialogs can be cancelable or not - pressing B on a cancelable dialog will close it. Dialogs without any buttons cannot be cancelable.
+Dialogs are simple pop-ups with a message and optionally some buttons. Dialogs can be made cancelable - pressing B on a cancelable dialog will close it. Dialogs without any buttons cannot be cancelable.
 
 To open a dialog, first create an instance of the `Dialog` class. Call the corresponding methods to add your buttons, set it cancelable (or not) and finally call `open()` to open it. If the user clicks a button, the dialog will be closed and the corresponding callback will be called.
 

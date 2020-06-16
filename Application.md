@@ -12,6 +12,6 @@ There can also be different animations played, based on the transparency setting
 
 The main loop has a built-in throttler that prevents taking 100% of the CPU when running.
 
-The aim is NOT to accurately lock at a given framerate or wait for VSYNC. The animations engine is already framerate independant and will give smooth animations regardless of the loop speed.
+The aim is NOT to accurately lock at a given framerate or wait for VBLANK. The animations engine is already framerate independant and will give smooth animations regardless of the loop speed.
 
 You can control the throttler by calling `Application::setMaximumFPS`. Using `0` will disable the throttler. Default value is 60FPS, which means a frame interval of 16.6666ms. Again, this is not accurate so don't expect perfect 60FPS locking.

@@ -14,6 +14,8 @@ This lookup is done using two methods in the `View` class:
     - Calls to that methods are chained. For example in a simple tab-based app, the default focus of the main frame is the tab view -> first tab -> right pane of the tab -> items list -> first item.
 - `getNextFocus()`: that returns the next child view to focus on a given direction. Returning `nullptr` here means that no view is to be focused on that direction - `getNextFocus()` will then automatically be called again on our parent, and so on until a view is found or the root of the tree is reached.
     - In `BoxLayout` we return `nullptr` if the direction doesn't match the one of the layout. Otherwise we return the first focusable view in the given direction, if any.
+    - `getNextFocus()` must call `getDefaultFocus()` on the next view to focus before returning it, to make sure that it's focusable
+    - Focus lookups should generally be made on the `getDefaultFocus()` result of each view instead of the view directly
 
 The full algorithm for focus lookup can be found in the `Application::navigate()` method.
 

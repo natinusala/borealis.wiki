@@ -58,3 +58,7 @@ Multiple types of list items exist:
 - `IntegerInputListItem`: holds an integer value that can be changed by clicking the item (opens software keyboard)
 
 All the different list items types that hold a value have listeners to detect when the user changes it.
+
+### `MaterialIcon`
+
+Simple view to display one Material icon (represented by its UTF-8 character).

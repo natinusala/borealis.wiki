@@ -99,4 +99,4 @@ Wrapper around `Sidebar` and `AppletFrame` to easily create a tabbed application
 
 ### `Table`
 
-Allows creating a simple, static two-columns table. You cannot change the table content after you created it (it's static). 
+Allows creating a simple, static two-columns only table. You cannot change the table content after you created it (it's static), but the class is simple to use.

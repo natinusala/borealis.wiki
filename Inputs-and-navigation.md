@@ -21,11 +21,19 @@ The full algorithm for focus lookup can be found in the `Application::navigate()
 
 Implementing one or both of these methods is enough to implement navigation in any view, whether it's a tree leaf or a node.
 
-A `BoxLayout` doesn't know what the index of a view in its internal array is. Or more precisely, when we give it the currently focused view, it doesn't know what the next one is if it cannot know the index of the focused done.
+A `BoxLayout` doesn't know what the index of a view in its internal array is. Or more precisely, when we give it the currently focused view, it doesn't know what the next one is if it cannot know the index of the focused one.
 
-This is why each view has what we call "parent user data", to translate between the currently focused view pointer (`View*`) and the internal layout structure (layout-specific data). 
+This is why each view has what we call "parent user data", to translate between the currently focused view pointer (`View*`) and the internal layout structure (layout-specific data). The parent layout is fully responsible for allocating and writing to that field (or not if there is no need to).
 
-TODO
+When `getNextFocus()` is called, it is always given the parent user data of one of its direct children. 
+
+For instance in such a scenario:
+- A: Horizontal `BoxLayout`
+    - Anything
+    - B: Vertical `BoxLayout`
+        - List items
+
+If a list item is focused and the left navigation key is pressed, `getNextFocus()` will be called on B with the index of the currently focused list item. It will return `nullptr` because the navigation direction doesn't match the layout direction. The method will then be called again on A, with the index of B and NOT the index of the list item (because B is the parent of the list item and the child of A). The A layout will know that the view on the left of B is `Anything`, and will return `getDefaultFocus()` of `Anything`.
 
 ### Actions and hints
 

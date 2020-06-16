@@ -100,3 +100,9 @@ Wrapper around `Sidebar` and `AppletFrame` to easily create a tabbed application
 ### `Table`
 
 Allows creating a simple, static two-columns only table. You cannot change the table content after you created it (it's static), but the class is simple to use.
+
+### `ThumbnailFrame`
+
+Layout containing a sidebar on the right side of the screen, with an icon, some text and a big button at the bottom. It mimicks the game details in the Switch Settings app.
+
+The left part of the layout can be filled with anything, usually a list.

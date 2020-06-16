@@ -14,6 +14,12 @@ You can open a dropdown using the static `Dropdown::open()` method. Give it a ti
 
 When the user selects a value, it will trigger the callback with the selected value index. If the user closes the dropdown without selecting anything, the callback will be triggered with `-1` as selected value index.
 
+### Popups
+
+Popup frames are in the style of the HOS games "details" dialog. They take a title, an icon and a content view for their body.
+
+You can open them with the static `PopupFrame::open()` method.
+
 ### Crash frame
 
 That one allows you to display a "fatal" error message where the only choice for the user is to quit the application. You can open a crash frame by calling `Application::crash()`.

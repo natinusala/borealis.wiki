@@ -1,1 +1,24 @@
-TODO
+The strength of borealis resides in its layout and navigation system. More particularly, the focus order (which view to go to next when you press a key) is automatically detected from your app layout. As long as you use built-in layouts and focusable views, the navigation keys will always work out of the box. You can of course implement your own navigation order when building custom layouts.
+
+There is also an integrated actions and hints system - you can bind any action to any key on any view, and they will automatically appear on the bottom-right hints ("B Back A OK") when the view (or one of its children) is focused.
+
+### Navigation and focus
+
+The secret in the navigation system lies in the layout system. If you know the views layout, you know exactly what view to focus when pressing any key.
+
+For instance in a horizontal `BoxLayout`, pressing right will focus the next view of the layout. Pressing left will focus the previous one. Pressing up or down will look for the parent view and see if they have any view to focus next in that direction.
+
+This lookup is done using two methods in the `View` class:
+- `getDefaultFocus()`: that returns the view to focus when trying to focus a view. It can be either the view itself or any of its children. To make a view focusable, simply return `this`. Returning `nullptr` means that neither the view nor any of its children are focusable.
+    - For instance, `BoxLayout` itself is not focusable but its children may be - in `BoxLayout::getDefaultFocus()`, we return the default focus of the first focusable child view, or `nullptr` if none are found
+    - Calls to that methods are chained. For example in a simple tab-based app, the default focus of the main frame is the tab view -> first tab -> right pane of the tab -> items list -> first item.
+- `getNextFocus()`: that returns the next child view to focus on a given direction. Returning `nullptr` here means that no view is to be focused on that direction - `getNextFocus()` will then automatically be called again on our parent, and so on until a view is found or the root of the tree is reached.
+    - In `BoxLayout` we return `nullptr` if the direction doesn't match the one of the layout. Otherwise we return the first focusable view in the given direction, if any.
+
+The full algorithm for focus lookup can be found in the `Application::navigate()` method.
+
+Implementing one or both of these methods is enough to implement navigation in any view, whether it's a tree leaf or a node.
+
+A `BoxLayout` doesn't know what the index of a view in its internal array is. The translation between the currently focused view (`View*`) and the internal layout structure (layout-specific data) is made using what is called "parent user data". 
+
+### Actions and hints

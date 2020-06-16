@@ -18,4 +18,4 @@ When the user selects a value, it will trigger the callback with the selected va
 
 That one allows you to display a "fatal" error message where the only choice for the user is to quit the application. You can open a crash frame by calling `Application::crash()`.
 
-Some have tried to wire the C++ exceptions handlers to a crash frame... while it's risky because you cannot guarantee that the borealis state is sane after an exception, it makes for a cool way to report an unhandled exception crash in your app.
+Some have tried to plug the C++ exceptions handlers to a crash frame... while it's risky because you cannot guarantee that the borealis state is sane after an exception, it makes for a cool way to report an unhandled exception crash in your app.

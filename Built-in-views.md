@@ -82,3 +82,21 @@ Automatically scrolls its child view to follow the focused view. The child view 
 Typically used with a `BoxLayout`. If you do so, remember to use `setResize` to tell the layout to resize itself otherwise it will not grow bigger than the `ScrollView`.
 
 Only supports vertical scrolling for now.
+
+### `Sidebar`
+
+A variant of lists with a special gradient background. Should actually be rewritten using `List`.
+
+### `StagedAppletFrame`
+
+This view allows creating a "staged" setup wizard-like dialog. Similarly to the HOS first-boot setup screen, the user goes from one step to the other until they reach the end of the wizard. The "progress" can be seen on the top-right corner of the dialog (how many steps are completed / how many are left to complete).
+
+You control how and when users go from one step to the other, and if they can go back or not.
+
+### `TabFrame`
+
+Wrapper around `Sidebar` and `AppletFrame` to easily create a tabbed application. Simply add your tabs with their associated content view and `TabFrame` will take care of everything.
+
+### `Table`
+
+Allows creating a simple, static two-columns table. You cannot change the table content after you created it (it's static). 

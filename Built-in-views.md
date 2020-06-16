@@ -13,3 +13,25 @@ This layout allows you to stack views linearly, either vertically or horizontall
 ### `Button`
 
 A classic button, with multiple possible styles (plain, bordered...). It can display text and an icon if needed.
+
+### `Header`
+
+This is a small and simple title with an optional blue rectangle next to it. Can be used to separate sections in a page.
+
+### `Hint`
+
+This displays the actions available for the currently focused view. See the page about inputs and actions for more details on actions and hints.
+
+### `Image`
+
+Displays an image, either from a file or from memory. The view supports multiple scaling and cropping methods.
+
+### `Label`
+
+Allows to write text in multiple different styles and sizes. Labels can either be multiline, which enables line wrapping, or single line.
+
+Some alignment methods are uninmplemented or only available for multiline or single line labels.
+
+You can use custom fonts, color and size for individual labels.
+
+### `

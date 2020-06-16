@@ -37,4 +37,12 @@ If a list item is focused and the left navigation key is pressed, `getNextFocus(
 
 ### Actions and hints
 
-TODO
+You can additionnally bind what we call "actions" to any view. An action consists of a name, a key and a callback. Actions can either be visible or hidden.
+
+When the focus goes on a view, all of its actions and the ones of its parents are displayed in the top-bottom "hint" area. Hidden actions are not displayed here. When the user presses an action key, the corresponding callback code is executed.
+
+The hint area is managed by `Hint`, a view that you can use anywhere you want to display current focus actions. There can only be one `Hint` on screen at any time (to match HOS behavior), so they are automatically hidden and shown as you push and pop views on the stack.
+
+To bind an action to a view, simply call `registerAction` on the view. You can bind any key but the navigation ones. You cannot bind multiple actions for the same button on the same view. You can use `updateActionHint` to change the hint text of an already existing action.
+
+Keep in mind that some views like `Button`, `ListItem` or `PopupView` already bind actions for the A and/or B buttons. Most of them expose listeners to handle A button presses. This is a design choice, however questionable as actions should be user-provided for all views for consistency.

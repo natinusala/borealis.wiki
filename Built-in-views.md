@@ -62,3 +62,23 @@ All the different list items types that hold a value have listeners to detect wh
 ### `MaterialIcon`
 
 Simple view to display one Material icon (represented by its UTF-8 character).
+
+### `ProgressDisplay`
+
+Allows to report progress to the user. The display flags allow you to select how to display the progress: with a bar, a spinner or both.
+
+### `ProgressSpinner`
+
+A simple progress spinner. Used internally by `ProgressDisplay`, but can be used on its own as well.
+
+### `Rectangle`
+
+A solid color rectangle.
+
+### `ScrollView`
+
+Automatically scrolls its child view to follow the focused view. The child view must be bigger than the `ScrollView` in order to scroll. 
+
+Typically used with a `BoxLayout`. If you do so, remember to use `setResize` to tell the layout to resize itself otherwise it will not grow bigger than the `ScrollView`.
+
+Only supports vertical scrolling for now.

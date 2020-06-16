@@ -10,8 +10,8 @@ There can also be different animations played, based on the transparency setting
 
 ### Main loop throttler
 
-The main loop has a built-in throttler that prevents taking 100% of the CPU when running.
+The main loop has a built-in throttler that prevents taking 100% of the CPU when running. It works by yielding the process to prevent looping more than X times a second.
 
 The aim is NOT to accurately lock at a given framerate or wait for VBLANK. The animations engine is already framerate independant and will give smooth animations regardless of the loop speed.
 
-You can control the throttler by calling `Application::setMaximumFPS`. Using `0` will disable the throttler. Default value is 60FPS, which means a frame interval of 16.6666ms. Again, this is not accurate so don't expect perfect 60FPS locking.
+You can control the throttler by calling `Application::setMaximumFPS()`. Using `0` will disable the throttler. Default value is 60FPS, which means a frame interval of 16.6666ms. Again, this is not accurate so don't expect perfect 60FPS locking.

@@ -34,4 +34,27 @@ Some alignment methods are uninmplemented or only available for multiline or sin
 
 You can use custom fonts, color and size for individual labels.
 
-### `
+### `LayerView`
+
+This layout contains multiple views stacked on top of one another, but only displays one at a time.
+
+Think of it like a pile of cards, with only one visible on the top.
+
+You can change the visible view at any time.
+
+### `List`
+
+This is a convenient way to make a "list" of views as you can see on the Switch Settings app. In practice, it's a wrapper around `BoxLayout` and `ScrollView`.
+
+To match HOS, this view applies different spacing rules for specific child view patterns. It may lack some and screw up spacing on your particular list. If it does, please submit a PR with correct spacing rules.
+
+Lists can hold what's known as "list items", allowing you to rapidly create simple lists of choices. List items contain a text and an optional description. They can also hold a "value", displayed on the right of the item. They are best used in a settings-like page.
+
+Multiple types of list items exist:
+- `ListItem`: simple ones, bound to an action and nothing else
+- `SelectListItem`: automatically opens a dropdown to select the value from a predetermined list
+- `ToggleListItem`: holds a boolean value than can be toggled by clicking the item
+- `InputListItem`: automatically opens the software keyboard to prompt the user for a new value
+- `IntegerInputListItem`: holds an integer value that can be changed by clicking the item (opens software keyboard)
+
+All the different list items types that hold a value have listeners to detect when the user changes it.

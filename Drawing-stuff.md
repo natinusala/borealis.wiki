@@ -10,7 +10,9 @@ The `View` class has helper methods to easily apply that transparency system to 
 
 ### Drawing text
 
-Fonts are stored in the `FontStash` instance of `Application`, as nanovg font IDs (to be used with `nvgFontFaceId`). There is currently no way of loading custom fonts to use in the library.
+Built-in fonts are stored in the `FontStash` instance of `Application`, as nanovg font IDs (to be used with `nvgFontFaceId`). The stash instance is given as parameter of the `draw()` method of each view.
+
+Some views like `Label` allow to change the font used for drawing, but you need to load them yourself using `Application::loadFont` or `Application::loadFontFromMemory` first.
 
 There are currently three fonts in the stash:
 - `material`: the Material Icons font

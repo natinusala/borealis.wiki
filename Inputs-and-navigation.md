@@ -19,6 +19,12 @@ The full algorithm for focus lookup can be found in the `Application::navigate()
 
 Implementing one or both of these methods is enough to implement navigation in any view, whether it's a tree leaf or a node.
 
-A `BoxLayout` doesn't know what the index of a view in its internal array is. The translation between the currently focused view (`View*`) and the internal layout structure (layout-specific data) is made using what is called "parent user data". 
+A `BoxLayout` doesn't know what the index of a view in its internal array is. Or more precisely, when we give it the currently focused view, it doesn't know what the next one is if it cannot know the index of the focused done.
+
+This is why each view has what we call "parent user data", to translate between the currently focused view pointer (`View*`) and the internal layout structure (layout-specific data). 
+
+TODO
 
 ### Actions and hints
+
+TODO

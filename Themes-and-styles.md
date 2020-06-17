@@ -8,7 +8,7 @@ Each theme contains the colors of two variants: the light one and the dark one. 
 
 To customize the theme of your app, create a custom class that inherits `Theme`. Then, in the class constructor, change the values in the `colors` array. Finally, give an instance of your new class when calling `Application::init()`.
 
-Views support overriding their theme variant by calling `overrideThemeVariant`. This way you can, for example, create a dark button in a light app.
+Views support overriding their theme variant by calling `overrideThemeVariant`. This way you can, for example, create a dark button in a light app. To be used with `Application::getThemeValuesForVariant()`.
 
 ### Styles
 

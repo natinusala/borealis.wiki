@@ -85,7 +85,9 @@ Only supports vertical scrolling for now.
 
 ### `Sidebar`
 
-A variant of lists with a special gradient background. Should actually be rewritten using `List`.
+A variant of lists with a special gradient background. Used internally by `TabFrame` but can be used on its own.
+
+Should actually be rewritten using `List`.
 
 ### `StagedAppletFrame`
 

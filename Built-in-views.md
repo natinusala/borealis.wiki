@@ -53,13 +53,15 @@ To match HOS, this view applies different spacing rules for specific child view 
 Lists can hold what's known as "list items", allowing you to rapidly create simple lists of choices. List items contain a text and an optional description. They can also hold a "value", displayed on the right of the item. They are best used in a settings-like page.
 
 Multiple types of list items exist:
-- `ListItem`: simple ones, bound to an action and nothing else
+- `ListItem`: generic one, bound to an action and nothing else
 - `SelectListItem`: automatically opens a dropdown to select the value from a predetermined list
 - `ToggleListItem`: holds a boolean value than can be toggled by clicking the item
 - `InputListItem`: automatically opens the software keyboard to prompt the user for a new value
 - `IntegerInputListItem`: holds an integer value that can be changed by clicking the item (opens software keyboard)
 
-All the different list items types that hold a value have listeners to detect when the user changes it. Same goes for A button presses, you should not re-bind the action but instead use the provided listener.
+All the non-generic list items types have listeners to detect when the user changes the value (after typing it in the keyboard for instance).
+
+Same goes for A button presses, you should not re-bind the action but instead use the provided listener.
 
 ### `MaterialIcon`
 

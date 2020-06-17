@@ -32,7 +32,7 @@ Displays an image, either from a file or from memory. The view supports multiple
 
 Allows to write text in multiple different styles and sizes. Labels can either be multiline, which enables line wrapping, or single line.
 
-Some alignment methods are uninmplemented or only available for multiline or single line labels.
+Multiple alignment methods are available, but be careful as some are uninmplemented or only available for multiline or single line labels.
 
 You can use custom fonts, color and size for individual labels.
 

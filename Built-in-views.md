@@ -103,7 +103,9 @@ Wrapper around `Sidebar` and `AppletFrame` to easily create a tabbed application
 
 ### `Table`
 
-Allows creating a simple, static two-columns only table. You cannot change the table content after you created it (it's static), but the class is simple to use.
+Allows creating a simple, static, two-columns only table as seen in the Switch Wi-Fi Network info page.
+
+You cannot change the table content after you created it (it's static), but the class is simple to use.
 
 ### `ThumbnailFrame`
 

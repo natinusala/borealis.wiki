@@ -87,7 +87,7 @@ Only supports vertical scrolling for now.
 
 A variant of lists with a special gradient background. Should actually be rewritten using `List`.
 
-### `StagedAppletFrame`
+### `StagedAppletFrame`
 
 This view allows creating a "staged" setup wizard-like dialog. Similarly to the HOS first-boot setup screen, the user goes from one step to the other until they reach the end of the wizard. The "progress" can be seen on the top-right corner of the dialog (how many steps are completed / how many are left to complete).
 

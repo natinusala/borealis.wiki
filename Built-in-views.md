@@ -14,6 +14,8 @@ This layout allows you to stack views linearly, either vertically or horizontall
 
 A classic button, with multiple possible styles (plain, bordered...). It can display text and an icon if needed.
 
+You don't need to re-bind the A button action to execute code on click. Instead, use the provided click listener.
+
 ### `Header`
 
 This is a small and simple title with an optional blue rectangle next to it. Can be used to separate sections in a page.
@@ -57,7 +59,7 @@ Multiple types of list items exist:
 - `InputListItem`: automatically opens the software keyboard to prompt the user for a new value
 - `IntegerInputListItem`: holds an integer value that can be changed by clicking the item (opens software keyboard)
 
-All the different list items types that hold a value have listeners to detect when the user changes it.
+All the different list items types that hold a value have listeners to detect when the user changes it. Same goes for A button presses, you should not re-bind the action but instead use the provided listener.
 
 ### `MaterialIcon`
 

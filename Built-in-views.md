@@ -99,7 +99,7 @@ You control how and when users go from one step to the other, and if they can go
 
 ### `TabFrame`
 
-Wrapper around `Sidebar` and `AppletFrame` to easily create a tabbed application. Simply add your tabs with their associated content view and `TabFrame` will take care of everything.
+Special `AppletFrame` containing a `Sidebar`, made  to easily create a tabbed application. The view takes a list of tabs (tab name and associated content view) and takes care of everything.
 
 ### `Table`
 
@@ -109,6 +109,6 @@ You cannot change the table content after you created it (it's static), but the 
 
 ### `ThumbnailFrame`
 
-Layout containing a sidebar on the right side of the screen, with an icon, some text and a big button at the bottom. It mimicks the game details in the Switch Settings app.
+Special `AppletFrame` containing a sidebar on the right side of the screen, with an icon, some text and a big button at the bottom. It mimicks the game details in the Switch Settings app.
 
 The left part of the layout can be filled with anything, usually a list.

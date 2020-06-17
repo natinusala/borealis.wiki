@@ -63,7 +63,7 @@ All the different list items types that hold a value have listeners to detect wh
 
 ### `MaterialIcon`
 
-Simple view to display one Material icon (represented by its UTF-8 character).
+Simple view to display one Material icon (represented by its UTF-8 character). This view internally uses the `material` font so all Material icons are available, but shared symbols are not.
 
 ### `ProgressDisplay`
 

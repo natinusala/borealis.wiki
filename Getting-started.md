@@ -13,3 +13,7 @@ This repository contains an example app that can be used as a base. It is recomm
 You can also have a look at the sys-clk manager, another homebrew powered by borealis.
 
 Please note that borealis runs on a single thread at the moment, and is therefore **not thread safe**. Please do not try to run UI code on a separate thread. If you do so, consider writing a proper background task class and making a pull request (see Tasks page for more info).
+
+### Resources (romfs)
+
+You can mix your own resources and those of borealis by putting the borealis resources in a subfolder and have the `BOREALIS_RESOURCES` define point to that subfolder (for instance `romfs:/library/borealis`).

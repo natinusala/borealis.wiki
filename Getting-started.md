@@ -17,3 +17,9 @@ Please note that borealis runs on a single thread at the moment, and is therefor
 ### Resources (romfs)
 
 You can mix your own resources and those of borealis by putting the borealis resources in a subfolder and have the `BOREALIS_RESOURCES` define point to that subfolder (for instance `romfs:/library/borealis`).
+
+### Services initialization
+
+For now, borealis redefines the `userAppInit` and `userAppExit` functions to initialize the needed services. All initialized services can be seen in the `switch_wrapper.c` file.
+
+For now, borealis does not offer any way for users to redefine those functions. You should place your services initialization and exit in your main function, before initializing borealis and after the main loop (as usual).

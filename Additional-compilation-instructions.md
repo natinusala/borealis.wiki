@@ -1,3 +1,5 @@
+_Instructions written by noahc3_
+
 This guide demonstrates how to cross-compile a Borealis project from Linux to Windows. The end result will be a native Windows executable that can be run without msys2 or Linux. This is helpful for developers wanting to test their Borealis projects on Windows without msys2. You'll be able to build the project using a WSL instance and then run the project natively in Windows.
 
 Before starting you should have a working Meson build file for your project. For demonstration purposes we will use the example project included in the Borealis repo. We will be building the project using an Ubuntu 18.04 WSL1 instance, but the steps should be transferable to any distro and platform of your choice.

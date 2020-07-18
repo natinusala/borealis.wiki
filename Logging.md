@@ -1,5 +1,7 @@
 The library has a very simple logging class that you can use to print text on the console. Keep in mind that you need to use nxlink to see them on Switch.
 
+The [fmt](https://fmt.dev/latest/index.html) library is used for formatting. In short, use `{}` as a placeholder (instead of the regular `%s`, `%d`...).
+
 The `Logger` class has three methods that either print text or do nothing depending on the current log level:
 - `error()`
 - `info()`

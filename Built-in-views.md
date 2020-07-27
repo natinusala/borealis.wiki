@@ -1,5 +1,11 @@
 borealis has a number of built-in views that you can use to build a fancy app with minimal code. Here are some of them, what they do and how they work.
 
+### `AbsoluteLayout`
+
+This is a simple layout that takes a collection of views and draws them at their given coordinates. The layout takes care of all the plumbing so that you don't have to rewrite `this->contentView->willAppear()` 7 times in your app.
+
+You only have to implement `layout()` to resize and reposition the children, as well as both focus methods if you need navigation.
+
 ### `AppletFrame`
 
 The `AppletFrame` can be used as a root frame for most applications.

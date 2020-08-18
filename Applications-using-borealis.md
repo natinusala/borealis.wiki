@@ -7,7 +7,7 @@ Is there an application missing from this list? Feel free to open an issue with 
 * [CaptureSight](https://github.com/zaksabeast/CaptureSight):  
   A Nintendo Switch homebrew to view Pokemon Sword and Shield data while playing Sword and Shield.
 
-* [EdiZon](https://github.com/WerWolv/EdiZon):  
+* [EdiZon](https://github.com/WerWolv/EdiZon-Rewrite):  
   A homebrew save management, editing tool and memory trainer for Horizon (Nintendo Switch).
 
 * [Homebrew Details](https://github.com/Chrscool8/Homebrew-Details):  

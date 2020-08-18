@@ -13,5 +13,5 @@ Is there an application missing from this list? Feel free to open an issue with 
 * [Homebrew Details](https://github.com/Chrscool8/Homebrew-Details):  
   A Nintendo Switch homebrew app manager.
 
-* [sys clk](https://github.com/retronx-team/sys-clk):  
+* [sys-clk](https://github.com/retronx-team/sys-clk):  
   Switch sysmodule allowing you to set cpu/gpu/mem clocks according to the running application and docked state.

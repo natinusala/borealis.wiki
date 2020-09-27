@@ -19,7 +19,7 @@ In the code, you use strings by their names. The system takes care of finding th
 The lookup order of strings is the following:
 1. current system language (localized)
 2. default locale (English string)
-3. string name as a fallback (illegible garbage for users)
+3. raw string name as a fallback (illegible garbage for users)
 
 ### Example
 

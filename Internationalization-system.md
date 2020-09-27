@@ -121,7 +121,7 @@ You can escape the brackets by doubling them: `{{}}`. Single brackets don't need
 
 ### Formatting exemple
 
-Let's say that you want to welcome an user based on their first and last name: Min Feng.
+Let's say that you want to welcome an user using their first and last name: Min Feng.
 
 The English string would be `Welcome {0} {1}!`, and you would call the function like so: `std::string hello = i18n::getStr("main/hello", firstName, lastName);`. That would display `Welcome Min Feng!`.
 

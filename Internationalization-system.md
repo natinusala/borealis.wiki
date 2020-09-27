@@ -21,6 +21,8 @@ The lookup order of strings is the following:
 2. default locale (English string)
 3. raw string name as a fallback (illegible garbage for users)
 
+**Note**: If the lookup fails, the raw string name will be returned but an error will be logged. Check the logs to see what went wrong.
+
 ### Example
 
 Let's consider that you have the string `main/hello_world` on the two locales English and French:

@@ -101,12 +101,20 @@ The main difference is that `getStr` supports 🌈 format arguments 🌈. You sh
 
 `brls::i18n` is annoying to write. You can do `namespace i18n = brls::i18n;` to make a shortcut of that namespace called `i18n`.
 
-To use the `_i18n` literal, you HAVE to "use" the `i18n::literals` namespace: `using namespace i18n::literals;`
+To use the `_i18n` literal, you HAVE to "use" the `i18n::literals` namespace: `using namespace brls::i18n::literals;`
 
-You can copy paste this tiny piece of code at the top of every file you need the i18n functions in:
+You can copy paste one of those tiny pieces of code at the top of every file you need the i18n functions in:
 ```c++
 namespace i18n = brls::i18n; // for loadTranslations() and getStr()
 using namespace i18n::literals; // for _i18n
+```
+
+```c++
+namespace i18n = brls::i18n; // for loadTranslations() and getStr()
+```
+
+```c++
+using namespace brls::i18n::literals; // for _i18n
 ```
 
 ### Format arguments

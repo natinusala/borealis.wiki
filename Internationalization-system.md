@@ -2,7 +2,9 @@ The library comes with a internationalization / localisation / translation syste
 
 So far, only the Switch platform is able to detect current locale; PC platform is hardcoded to always use the default one.
 
-**Hold up!** To learn, the best way is to look at the example, which showcases every feature of the system. This way you will see how to use multiple JSON files, nested strings and format strings. So I recommend to read the documentation to understand how the system works, and to look at the example to understand how to use it.
+**Hold up!** To learn, the best way is to look at the example, which showcases every feature of the system. This way you will see how to use multiple JSON files, nested strings and format arguments. So I recommend to read the documentation to understand how the system works, and to look at the example to understand how to use it.
+
+**Note:** it is not advised to use the i18n system to translate logs - they should be in English for everyone to be able to diagnose any issue with the app.
 
 _The default locale is `en-US`._
 
@@ -80,4 +82,54 @@ Then, to translate that, create a `main.json` in `fr` and write the following co
 ### Reserved borealis strings
 
 The `brls.json` file contains all the strings reserved by the libs, such as the bottom-right hints ("OK", "Back", "Exit"...). If you don't want your app to look broken, you should copy paste the example `i18n` folder in your resources when creating a new project. Then, delete everything but `brls.json` in every locale folder. It's tedious, I know, but it allows you to translate those texts if you want to.
+
+## How to get the strings?
+
+Now that you wrote some strings in your JSON files, it's time to actually get them in the code. The i18n API offers two ways to achieve that...
+
+**BUT NOT YET!** You first have to LOAD the translations, by using `i18n::loadTranslations();`. This is not automatically done in the `Application` init to allow you to translate the app name.
+
+Once the strings are loaded, you can use the following two functions in the `brls::i18n` namespace:
+1. a `getStr(format, args...)` function: `std::string translated = i18n::getStr("main/hello_world");`
+2. a `_i18n` user-defined string literal: `std::string translated = "main/hello_world"_i18n;`
+
+The main difference is that `getStr` supports 🌈 format arguments 🌈. You should use it if you don't like literals, or if the string has format arguments. We'll get there in a minute.
+
+### How to use the namespace
+
+`brls::i18n` is annoying to write. You can do `namespace i18n = brls::i18n;` to make a shortcut of that namespace called `i18n`.
+
+To use the `_i18n` literal, you HAVE to "use" the `i18n::literals` namespace: `using namespace i18n::literals;`
+
+You can copy paste this tiny piece of code at the top of every file you need the i18n functions in:
+```c++
+namespace i18n = brls::i18n; // for loadTranslations() and getStr()
+using namespace i18n::literals; // for _i18n
+```
+
+### Format arguments
+
+The format arguments allows you to define "holes" in the strings, that are injected at runtime because you don't know what will be written here. It works exactly the same way as the logger. In fact, they both use the `fmt` library.
+
+To use format arguments in your string, put the index of the argument between brackets, like so: `{0}`, `{1}`. They are called positional arguments because you are explicitely stating which argument goes where in the string... and that is very important for localization.
+
+You don't have to use all arguments in a translation, however you must ALWAYS put all of the arguments in the `getStr` function call, regardless of the translation. **If you don't do that, the string lookup will fail with the error "argument not found".** See the example below if it's not clear.
+
+Oh and also, arguments starts at 0 😉 
+
+You can escape the brackets by doubling them: `{{}}`. Single brackets don't need to be escaped as they will be ignored by the library.
+
+### Formatting exemple
+
+Let's say that you want to welcome an user based on their first and last name: Min Feng.
+
+The English string would be `Welcome {0} {1}!`, and you would call the function like so: `std::string hello = i18n::getStr("main/hello", firstName, lastName);`. That would display `Welcome Min Feng!`.
+
+However, let's consider that you translate your app in Korean. In Korea, you refer to people using their last name first, then their first name. The string would then be `어서 오십시오 {1} {0}`, but the `getStr` call STAYS the same. The zero and one are just inverted, to tell the library to put the second argument first, then the first argument. The resolved string would be `어서 오십시오 Feng Min!`.
+
+Now let's say that you want to add a middle name to that string. You change the English string to `Welcome {0} {2} {1}`, but you forget to add the corresponding argument in the function call... 💥 it fails with "argument not found" because the library doesn't know what to put instead of the `{2}`.
+
+You don't have to change the Korean string and can keep `어서 오십시오 {1} {0}` because you don't have to use all arguments in the string. You can use the first and second one and discard the third one just fine.
+
+The correct call is `std::string hello = i18n::getStr("main/hello", firstName, lastName, middleName);` so that the middle name is in third - it will show in between the first and last name in English, and will be hidden in Korean.
 

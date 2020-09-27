@@ -17,9 +17,9 @@ Don't worry, we'll see later how to add strings to your app.
 In the code, you use strings by their names. The system takes care of finding the corresponding text depending on the system current locale.
 
 The lookup order of strings is the following:
-1. current system language
-2. default locale
-3. string name as a fallback
+1. current system language (localized)
+2. default locale (English string)
+3. string name as a fallback (illegible garbage for users)
 
 ### Example
 
@@ -119,7 +119,7 @@ Oh and also, arguments starts at 0 😉
 
 You can escape the brackets by doubling them: `{{}}`. Single brackets don't need to be escaped as they will be ignored by the library.
 
-### Formatting exemple
+### Formatting example
 
 Let's say that you want to welcome an user using their first and last name: Min Feng.
 

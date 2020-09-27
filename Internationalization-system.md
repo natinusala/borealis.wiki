@@ -145,7 +145,7 @@ The correct call is `std::string hello = i18n::getStr("main/hello", firstName, l
 
 ## The linter
 
-Because it can be easy to mess up the i18n files, the library contains a linter Python script that checks that everything is in place for you:
+Because it can be easy to mess up the i18n files, the library contains a Python linter script that checks that everything is in place for you:
 - Stray files and directories in the i18n folder
 - Unknown locales
 - Invalid JSON files and types

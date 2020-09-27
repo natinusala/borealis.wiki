@@ -133,7 +133,7 @@ You don't have to change the Korean string and can keep `어서 오십시오 {1}
 
 The correct call is `std::string hello = i18n::getStr("main/hello", firstName, lastName, middleName);` so that the middle name is in third - it will show in between the first and last name in English, and will be hidden in Korean.
 
-### The linter
+## The linter
 
 Because it can be easy to mess up the i18n files, the library contains a linter Python script that checks that everything is in place for you:
 - Stray files and directories in the i18n folder

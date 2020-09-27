@@ -167,4 +167,4 @@ Warning codes:
 - **W06**: Default locale is missing from the i18n folder, add it
 - **W07**: A string is present in multiple files, remove all duplicates
 
-Note: the linter stops at the first error it encounters. Solving one error doesn't mean there will not be another one just after - you need to run the script until there is no warning or error to make sure everything is fine.
+**Note**: the linter stops at the first error it encounters. Solving one error doesn't mean there will not be another one just after - you need to run the script until there is no warning or error to make sure everything is fine.

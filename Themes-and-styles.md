@@ -16,4 +16,4 @@ Additionally, views support overriding their theme variant by calling `overrideT
 
 Styles contain all the metrics of all the views of the app. They are represented by the `Style` class. Here as well, the default style class `brls::HorizonStyle` is made to match HOS as closely as possible.
 
-You can change the style of your app the same way as changing the theme - create a custom `Style` class and give it to `Application::init()`.
+You can change the style of your app the same way as changing the theme - create a custom `Style` class and give it to `brls::Application::init()`.

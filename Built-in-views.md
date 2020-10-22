@@ -6,6 +6,10 @@ This is a simple layout that takes a collection of views and draws them at their
 
 You only have to implement `layout()` to resize and reposition the children, as well as both focus methods if you need navigation.
 
+To make the use of navigation simpler inside an absolute layout, the library provides a `NavigationMap` class. As its name suggests, it contains the navigation map of your view: it tells the system where to go when the focus is on a view and the user presses a key.
+
+Using a navigation map is very easy, you just need to add your routes first, then use the `getNextFocus()` of the map inside the layout `getNextFocus()`. The example app contains code to demonstrate that.
+
 ### `AppletFrame`
 
 The `AppletFrame` can be used as a root frame for most applications.
